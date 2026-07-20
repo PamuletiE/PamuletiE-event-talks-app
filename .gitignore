@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+ENV/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Operating system files
+.DS_Store
+Thumbls.db
+
+# Flask/Development local configurations
+instance/
+.webassets-cache
+.env
+.flaskenv
