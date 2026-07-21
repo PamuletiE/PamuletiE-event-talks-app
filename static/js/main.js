@@ -9,6 +9,7 @@ const searchInput = document.getElementById('search-input');
 const filterChips = document.querySelectorAll('.filter-chip');
 const refreshBtn = document.getElementById('refresh-btn');
 const refreshIcon = document.getElementById('refresh-icon');
+const exportBtn = document.getElementById('export-btn');
 
 // Stat Counters
 const statTotal = document.getElementById('stat-total');
@@ -43,6 +44,9 @@ function setupEventListeners() {
     refreshBtn.addEventListener('click', () => {
         fetchReleases(true);
     });
+
+    // Export CSV button
+    exportBtn.addEventListener('click', exportToCSV);
 
     // Search input (with small debounce/instant feedback)
     searchInput.addEventListener('input', (e) => {
@@ -404,4 +408,73 @@ function showToast(message) {
     setTimeout(() => {
         toast.classList.remove('active');
     }, 3000);
+}
+
+// Export to CSV helper
+function exportToCSV() {
+    if (allUpdates.length === 0) {
+        showToast('No updates to export.');
+        return;
+    }
+    
+    // Filter updates using current active filters
+    const filtered = allUpdates.filter(update => {
+        if (currentFilter !== 'all' && update.type !== currentFilter) {
+            return false;
+        }
+        
+        if (searchQuery) {
+            const inDate = update.date.toLowerCase().includes(searchQuery);
+            const inType = update.typeText.toLowerCase().includes(searchQuery);
+            const inContent = update.textContent.toLowerCase().includes(searchQuery);
+            return inDate || inType || inContent;
+        }
+        
+        return true;
+    });
+    
+    if (filtered.length === 0) {
+        showToast('No updates match your filters.');
+        return;
+    }
+    
+    // Escaping utility for CSV format compatibility
+    const escapeCSV = (text) => {
+        if (text === null || text === undefined) return '';
+        const stringVal = String(text);
+        return `"${stringVal.replace(/"/g, '""')}"`;
+    };
+    
+    const headers = ['Date', 'Type', 'Content', 'Doc Link'];
+    const rows = [headers];
+    
+    filtered.forEach(up => {
+        rows.push([
+            escapeCSV(up.date),
+            escapeCSV(up.typeText),
+            escapeCSV(up.textContent),
+            escapeCSV(up.link)
+        ]);
+    });
+    
+    const csvContent = rows.map(r => r.join(',')).join('\n');
+    
+    // Create download trigger
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    
+    let filename = 'bigquery-release-notes';
+    if (currentFilter !== 'all') filename += `-${currentFilter}`;
+    if (searchQuery) filename += `-${searchQuery.replace(/[^a-z0-9]/gi, '_').toLowerCase()}`;
+    filename += '.csv';
+    
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    showToast(`Exported ${filtered.length} updates to CSV!`);
 }

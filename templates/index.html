@@ -28,10 +28,16 @@
                         <p class="brand-subtitle">Track, filter, and share the latest feature updates and announcements from Google Cloud BigQuery.</p>
                     </div>
                 </div>
-                <button id="refresh-btn" class="btn btn-primary">
-                    <i data-lucide="rotate-cw" id="refresh-icon"></i>
-                    <span>Refresh</span>
-                </button>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button id="export-btn" class="btn btn-secondary">
+                        <i data-lucide="download"></i>
+                        <span>Export CSV</span>
+                    </button>
+                    <button id="refresh-btn" class="btn btn-primary">
+                        <i data-lucide="rotate-cw" id="refresh-icon"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Stats Dashboard -->
