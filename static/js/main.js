@@ -10,6 +10,8 @@ const filterChips = document.querySelectorAll('.filter-chip');
 const refreshBtn = document.getElementById('refresh-btn');
 const refreshIcon = document.getElementById('refresh-icon');
 const exportBtn = document.getElementById('export-btn');
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
 
 // Stat Counters
 const statTotal = document.getElementById('stat-total');
@@ -31,11 +33,17 @@ const toastMessage = document.getElementById('toast-message');
 
 // Initialize App
 document.addEventListener('DOMContentLoaded', () => {
+    // Initial theme check
+    initTheme();
+
     // Initial fetch
     fetchReleases();
 
     // Setup events
     setupEventListeners();
+    
+    // Initial compile of static icons
+    lucide.createIcons();
 });
 
 // Event Listeners setup
@@ -47,6 +55,9 @@ function setupEventListeners() {
 
     // Export CSV button
     exportBtn.addEventListener('click', exportToCSV);
+
+    // Theme toggle button
+    themeToggle.addEventListener('click', toggleTheme);
 
     // Search input (with small debounce/instant feedback)
     searchInput.addEventListener('input', (e) => {
@@ -477,4 +488,33 @@ function exportToCSV() {
     document.body.removeChild(link);
     
     showToast(`Exported ${filtered.length} updates to CSV!`);
+}
+
+// Theme initialization
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+        themeIcon.setAttribute('data-lucide', 'moon');
+    } else {
+        document.body.classList.remove('light-mode');
+        themeIcon.setAttribute('data-lucide', 'sun');
+    }
+}
+
+// Toggle between light and dark theme
+function toggleTheme() {
+    if (document.body.classList.contains('light-mode')) {
+        document.body.classList.remove('light-mode');
+        localStorage.setItem('theme', 'dark');
+        themeIcon.setAttribute('data-lucide', 'sun');
+        showToast('Switched to Dark Mode');
+    } else {
+        document.body.classList.add('light-mode');
+        localStorage.setItem('theme', 'light');
+        themeIcon.setAttribute('data-lucide', 'moon');
+        showToast('Switched to Light Mode');
+    }
+    // Refresh SVG icons
+    lucide.createIcons();
 }

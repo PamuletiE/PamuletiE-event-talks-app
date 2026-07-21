@@ -22,10 +22,45 @@
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
     
+    /* Component specific backgrounds */
+    --bg-input: rgba(255, 255, 255, 0.03);
+    --bg-input-hover: rgba(255, 255, 255, 0.05);
+    --bg-skeleton: rgba(255, 255, 255, 0.05);
+    --bg-modal: #0f172a;
+    --bg-modal-footer: rgba(0, 0, 0, 0.15);
+    --bg-code: rgba(255, 255, 255, 0.08);
+    --color-code: #f1f5f9;
+    
     /* Glassmorphism Tokens */
     --glass-blur: blur(16px);
     --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Mode Variables Override */
+body.light-mode {
+    --bg-main: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --bg-card-hover: rgba(241, 245, 249, 0.9);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-glow: rgba(6, 182, 212, 0.08);
+    
+    /* Text Colors */
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    
+    /* Shadow & Glass overrides */
+    --shadow-premium: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    
+    /* Component overrides */
+    --bg-input: rgba(15, 23, 42, 0.03);
+    --bg-input-hover: rgba(15, 23, 42, 0.05);
+    --bg-skeleton: rgba(15, 23, 42, 0.06);
+    --bg-modal: #ffffff;
+    --bg-modal-footer: rgba(15, 23, 42, 0.04);
+    --bg-code: rgba(15, 23, 42, 0.06);
+    --color-code: #0f172a;
 }
 
 /* Base Styles */
@@ -244,7 +279,7 @@ header {
 
 .search-input {
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-input);
     border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 0.85rem 1rem 0.85rem 2.75rem;
@@ -258,7 +293,7 @@ header {
     outline: none;
     border-color: var(--accent-cyan);
     box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-input-hover);
 }
 
 .search-icon {
@@ -447,10 +482,10 @@ header {
 .card-body code {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-code);
     padding: 0.15rem 0.35rem;
     border-radius: 4px;
-    color: #f1f5f9;
+    color: var(--color-code);
 }
 
 /* Card Actions */
@@ -539,13 +574,13 @@ header {
 .skeleton-badge {
     width: 80px;
     height: 22px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-skeleton);
     border-radius: 10px;
 }
 
 .skeleton-text {
     height: 14px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-skeleton);
     border-radius: 4px;
     width: 100%;
 }
@@ -582,8 +617,8 @@ header {
 }
 
 .modal-container {
-    background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-modal);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
     width: 90%;
     max-width: 550px;
@@ -634,9 +669,9 @@ header {
 
 .tweet-box-container {
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--bg-input);
     padding: 0.75rem;
     transition: var(--transition-smooth);
 }
@@ -687,7 +722,7 @@ header {
     display: flex;
     justify-content: flex-end;
     gap: 0.75rem;
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--bg-modal-footer);
 }
 
 /* Empty & Error States */
